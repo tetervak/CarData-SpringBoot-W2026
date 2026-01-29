@@ -1,5 +1,7 @@
 package ca.tetervak.cardata.domain;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
@@ -10,6 +12,7 @@ import java.util.List;
 @Table(name = "owners")
 @Setter
 @Getter
+@JsonIgnoreProperties({"hibernateLazyInitializer","handler"})
 public class Owner {
 
     @Id
@@ -27,6 +30,7 @@ public class Owner {
         this.lastName = lastName;
     }
 
+    @JsonIgnore
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "owner")
     private List<Car> cars;
 }
