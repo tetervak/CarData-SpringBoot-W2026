@@ -2,8 +2,8 @@ package ca.tetervak.cardata.controller;
 
 import ca.tetervak.cardata.domain.Car;
 import ca.tetervak.cardata.repository.CarRepository;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 public class CarController {
@@ -16,5 +16,11 @@ public class CarController {
 	@GetMapping("/cars")
 	public Iterable<Car> getCars() {
 		return repository.findAll();
+	}
+
+	@ResponseStatus(HttpStatus.NO_CONTENT)
+	@DeleteMapping("/cars/{id}")
+	public void deleteCar(@PathVariable Long id) {
+		repository.deleteById(id);
 	}
 }
